@@ -1,0 +1,39 @@
+{
+  "providers": [
+    {
+      "role": "federation",
+      "name": "pac4j",
+      "enabled": "true",
+      "params": {
+        "pac4j.callbackUrl": "https://{% if item.provider_url_host is defined %}{{item.provider_url_host}}{% else %}{{ inventory_hostname }}{% endif %}{% if item.provider_url_port is defined %}:{{item.provider_url_port}}{% else %}{% endif %}{{item.provider_url_path}}",
+        "pac4j.session.store":"J2ESessionStore",
+        "saml.keystorePath": "{{ knox_vip_ssl_keystore_path }}", 
+        "saml.keystorePassword": "{{ knox_vip_ssl_keystore_password }}",
+        "saml.identityProviderMetadataPath": "/var/lib/knox/fbi-provider-medata.xml",
+        "saml.serviceProviderEntityId": "{{ item.saml_ids[inventory_hostname] }}",
+        "saml.serviceProviderMetadataPath": "/var/lib/knox/knox-service-{{item.saml_ids[inventory_hostname] }}-medata.xml",
+        "clientName": "\tSAML2Client"
+      }
+    },
+    {
+      "role": "identity-assertion",
+      "name": "SwitchCase",
+      "enabled": "true",
+      "params": { "principal.case" : "lower", "group.principal.case": "upper" }
+    },
+    {
+      "role": "authorization",
+      "name": "XASecurePDPKnox",
+      "enabled": "true",
+      "params": {}
+    },
+    {
+      "role": "webappsec",
+      "name": "WebAppSec",
+      "enabled": "true",
+      "params": {
+        "xframe.options.enabled": "true"
+      }
+    }
+  ]
+}

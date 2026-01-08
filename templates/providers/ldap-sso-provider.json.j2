@@ -1,0 +1,43 @@
+{
+  "providers" : [
+   {
+      "role": "webappsec",
+      "name": "WebAppSec",
+      "enabled": "true",
+      "params": {
+        "xframe.options.enabled": "true"
+      }
+    }
+    ,
+    {
+    "role" : "authentication",
+    "name" : "ShiroProvider",
+    "enabled" : true,
+    "params" : {
+      "main.ldapContextFactory" : "org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory",
+      "main.ldapRealm" : "org.apache.hadoop.gateway.shirorealm.KnoxLdapRealm",
+      "main.ldapRealm.contextFactory.authenticationMechanism" : "simple",
+      "main.ldapRealm.contextFactory" : "$ldapContextFactory",
+      "main.ldapRealm.contextFactory.systemPassword" : "{{ __vault__ldap_bind_password }}",
+      "main.ldapRealm.contextFactory.systemUsername" : "{{ ldap_bind_user }}",
+      "main.ldapRealm.contextFactory.url" : "{{ ldap_url }}",
+      "main.ldapRealm.searchBase" : "{{ ldap_search_base }}",
+      "main.ldapRealm.userObjectClass" : "user",
+      "main.ldapRealm.userSearchAttributeName" : "posixAccount",
+      "main.ldapRealm.userDnTemplate" : "{{ ldap_dn_template }}",
+      "main.pamRealm" : "org.apache.knox.gateway.shirorealm.KnoxPamRealm",
+      "redirectToUrl": "/${GATEWAY_PATH}/{{item.topology_name}}/knoxauth/login.html",
+      "restrictedCookies" : "rememberme,WWW-Authenticate",
+      "sessionTimeout" : "30",
+      "urls./**" : "authcBasic"
+    }
+  }, 
+
+  {
+    "role" : "identity-assertion",
+    "name" : "Default",
+    "enabled" : true
+  }
+ ],
+  "readOnly" : true
+}

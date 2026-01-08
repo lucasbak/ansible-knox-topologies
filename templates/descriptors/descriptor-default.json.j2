@@ -1,0 +1,30 @@
+{
+  "provider-config-ref": "{{ item.topology_name }}",
+  "services": [
+
+{% for service in item.topology_services %}
+
+    {
+      "name": "{{ service.name }}",
+      {% if service.urls  is defined %}
+      {% if service.service_version is defined %}"version": "{{ service_version}}" ,{% endif %}
+      "urls": [
+{% for url in service.urls %}"{{ url }}"
+{% if loop.last %}{% else%},{% endif %}{% endfor%}
+        
+      ],
+      {% endif %}
+      "params": {
+        {% if service.params is defined %}
+{% for param in service.params %}
+          "{{param.name}}":"{{param.value}}"
+  {% if loop.last %}{% else%},{% endif %}{% endfor%}
+        {% endif %}
+      }
+
+    }
+    {% if loop.last %}{% else %},{% endif %}
+{% endfor %} 
+  ]
+}
+

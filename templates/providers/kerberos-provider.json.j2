@@ -1,0 +1,34 @@
+{
+  "providers" : [ 
+{
+    "role" : "authentication",
+    "name" : "HadoopAuth",
+    "enabled" : true,
+    "params" : {
+      "config.prefix" : "hadoop.auth.config",
+      "hadoop.auth.config.cookie.path" : "/gateway/{{ item.topology_name }}",
+      {% if not topology_keytab_override %}
+      "hadoop.auth.config.kerberos.keytab" : "/var/lib/knox/knox.keytab",
+      "hadoop.auth.config.kerberos.principal" : "HTTP/{{ inventory_hostname }}@{{krb5_realm}}",
+      {% else %}
+      "hadoop.auth.config.kerberos.keytab" : "{{ topology_keytab_dest}}",    
+      "hadoop.auth.config.kerberos.principal" : "{{ topology_principal_name }}",
+      {% endif %}
+      "hadoop.auth.config.kerberos.name.rules" : "DEFAULT",
+      "hadoop.auth.config.signature.secret" : "E7UcS9D7",
+      "hadoop.auth.config.simple.anonymous.allowed" : "false",
+      "hadoop.auth.config.token.validity" : "36000",
+      "hadoop.auth.config.type" : "kerberos"
+    }
+  }
+  , 
+  {% include "identity-assertion.j2" %}
+  
+  , {
+    "role" : "authorization",
+    "name" : "XASecurePDPKnox",
+    "enabled" : true,
+    "params" : { }
+  } ],
+  "readOnly" : true
+}

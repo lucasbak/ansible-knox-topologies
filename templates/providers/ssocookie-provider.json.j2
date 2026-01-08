@@ -1,0 +1,35 @@
+{
+  "providers": [
+    {
+      "role": "federation",
+      "name": "SSOCookieProvider",
+      "enabled": "true",
+      "params": {
+        "sso.authentication.provider.url": "https://{% if item.provider_url_host is defined %}{{item.provider_url_host}}{% else %}{{ inventory_hostname }}{% endif %}{% if item.provider_url_port is defined %}:{{item.provider_url_port}}{% else %}{% endif %}{{item.provider_url_path}}"
+      }
+    },
+    {
+      "role": "ha",
+      "name": "HaProvider",
+      "enabled": "true",
+      "params": {
+        "HDFSUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "YARNUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "APPLICATIONHISTORYUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "JOBHISTORYUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "TEZUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "ATLAS": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "ATLAS-API": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "HUE": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "LIVYSERVER": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000"
+      }
+    }, 
+    {% include "identity-assertion.j2" %}
+    ,
+      {
+         "role": "authorization",
+         "name": "XASecurePDPKnox",
+         "enabled": "true"
+      }
+  ]
+}

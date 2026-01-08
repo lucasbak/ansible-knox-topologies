@@ -1,0 +1,74 @@
+# Action added for deploying tezui 
+
+- name: "ROLE[knox] - ACTION[setup-services] - Déploiement de la TEZ UI"
+  copy:
+    src: "templates/services/{{ item }}"
+    dest: "/usr/odp/current/knox-server/data/deployments/services/"
+    mode: 0755
+  with_items:
+    - applicationhistory
+    - tezui
+  when: deploy_tezui
+
+
+- name: "ROLE[knox] - ACTION[setup-services] - Ownership - TEZUI"
+  shell: >
+    chown -R knox:knox /usr/odp/current/knox-server/data/deployments/services/{{ item }}
+  with_items:
+    - applicationhistory
+    - tezui
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Mode - TEZUI"
+  shell: >
+    chmod 0755 /usr/odp/current/knox-server/data/deployments/services/{{ item }}
+  with_items:
+    - applicationhistory
+    - tezui
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Mode - TEZUI"
+  shell: >
+    chmod 0755 /usr/odp/current/knox-server/data/deployments/services/{{ item }}/*
+  with_items:
+    - applicationhistory
+    - tezui
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Ownership files"
+  shell: >
+    chmod 0644 /usr/odp/current/knox-server/data/deployments/services/{{ item }}/0.9.2/*
+  with_items:
+    - tezui
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Ownership files"
+  shell: >
+    chmod 0644 /usr/odp/current/knox-server/data/deployments/services/{{ item }}/2.7.0/*
+  with_items:
+    - applicationhistory
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Logos"
+  copy:
+    src: "files/{{item}}"
+    dest: "/usr/odp/current/knox-server/data/deployments/applications/home/app/assets/service-logos/{{item}}"
+    owner: knox
+    group: knox
+    mode: 0640
+  with_items:
+    - applicationhistoryui.png
+    - tezui.png
+  when: deploy_tezui
+
+- name: "ROLE[knox] - ACTION[setup-services] - Logos"
+  copy:
+    src: "files/{{item}}"
+    dest: "{{service_ui_pngs}}/{{item}}"
+    owner: knox
+    group: knox
+    mode: 0640
+  with_items:
+    - applicationhistoryui.png
+    - tezui.png
+  when: deploy_tezui

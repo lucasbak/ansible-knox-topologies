@@ -1,0 +1,4 @@
+topology_keytab_override: False
+knox_server_dir_bin: /usr/odp/current/knox-server/bin
+service_version: 0.0.1
+deploy_tezui: False

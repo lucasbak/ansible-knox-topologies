@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<rules>
+  <rule dir="IN" name="TEZUI/tezui/inbound/ws" pattern="*://*:*/ws/v1/timeline/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/ws/v1/timeline/{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/main" pattern="*://*:*/**/tezui">
+      <rewrite template="{$serviceUrl[TEZUI]}/"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/root" pattern="*://*:*/**/tezui/">
+      <rewrite template="{$serviceUrl[TEZUI]}/"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/path" pattern="*://*:*/**/tezui/{**}">
+      <rewrite template="{$serviceUrl[TEZUI]}/{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/query" pattern="*://*:*/**/tezui/{**}?{**}">
+      <rewrite template="{$serviceUrl[TEZUI]}/{**}?{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/assets" pattern="*://*:*/**/tezui/assets/{**}">
+    <rewrite template="{$serviceUrl[TEZUI]}/assets/{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/assets/images" pattern="*://*:*/**/tezui/assets/images/{**}?{**}">
+    <rewrite template="{$serviceUrl[TEZUI]}/assets/images/{**}?{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/assets/images/logo" pattern="*://*:*/**/assets/images/logo.png">
+    <rewrite template="{$serviceUrl[TEZUI]}/assets/images/logo.png"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/config" pattern="*://*:*/**/tezui/config/{**}">
+    <rewrite template="{$serviceUrl[TEZUI]}/config/{**}"/>
+  </rule>
+  <rule dir="IN" name="TEZUI/tezui/inbound/config" pattern="*://*:*/**/tezui/assets/vendor.css">
+    <rewrite template="{$serviceUrl[TEZUI]}/assets/vendor.css"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/vendorcss">
+    <rewrite template="{$frontend[url]}/tezui/assets/vendor.css"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/images/favicon">
+    <rewrite template="{$frontend[url]}/tezui/assets/images/favicon.png"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/images/logo">
+    <rewrite template="{$frontend[url]}/tezui/assets/images/logo.png"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/tezuicss">
+    <rewrite template="{$frontend[url]}/tezui/assets/tez-ui.css"/>
+  </rule>
+
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/vendorjs">
+    <rewrite template="{$frontend[url]}/tezui/assets/vendor.js"/>
+  </rule>
+
+  <rule dir="OUT" name="TEZUI/tezui/outbound/assets/tezuijs">
+    <rewrite template="{$frontend[url]}/tezui/assets/tez-ui.js"/>
+  </rule>
+
+  <rule dir="OUT" name="TEZUI/tezui/outbound/config" pattern="config/{**}">
+    <rewrite template="{$frontend[url]}/tezui/config/{**}"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/headers/location" pattern="{scheme}://{host}:{port}/tez-ui/">
+      <rewrite template="{$frontend[url]}/tezui/"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/yarn/cluster" pattern="*://*:*/cluster/app/{**}">
+      <rewrite template="{$frontend[url]}/yarn/cluster/app/{**}"/>
+  </rule>
+  <rule dir="OUT" name="TEZUI/tezui/outbound/yarn/rm" pattern="https://master01.dev01.hadoop.clemlab.com:8190">
+      <rewrite template="{$frontend[url]}/applicationhistory"/>
+  </rule>
+  <!-- Location 302 redirect -->
+  <filter name="TEZUI/tezui/outbound/headers">
+      <content type="application/x-http-headers">
+          <apply path="Location" rule="TEZUI/tezui/outbound/headers/location"/>
+      </content>
+  </filter>
+  <filter name="TEZUI/tezui/outbound/jobs">
+    <content type="*/html">
+      <apply path="(https?://[^/':,]+:[\d]+)?/ws/v1/timeline" rule="TEZUI/tezui/outbound/timelineserver"/>
+      <apply path="/tezui/#/app" rule="TEZUI/tezui/outbound/jobs/app"/>
+      <apply path="/tezui/#/attempt" rule="TEZUI/tezui/outbound/jobs/attempt"/>
+      <apply path="/tezui/#/dag" rule="TEZUI/tezui/outbound/jobs/dag"/>
+      <apply path="/tezui/#/task" rule="TEZUI/tezui/outbound/jobs/task"/>
+      <apply path="/tezui/#/vertex" rule="TEZUI/tezui/outbound/jobs/vertex"/>
+    </content>
+  </filter>
+
+<filter name="TEZUI/tezui/outbound/headers/tezmainpage">
+    <content type="*/html">
+        <apply path="assets/images/favicon.png" rule="TEZUI/tezui/outbound/assets/images/favicon"/>
+        <apply path="assets/images/logo.png" rule="TEZUI/tezui/outbound/assets/images/logo"/>
+        <apply path="assets/tez-ui.css" rule="TEZUI/tezui/outbound/assets/tezuicss"/>
+        <apply path="assets/vendor.css" rule="TEZUI/tezui/outbound/assets/vendorcss"/>
+        <apply path="assets/tez-ui.js" rule="TEZUI/tezui/outbound/assets/tezuijs"/>
+        <apply path="assets/vendor.js" rule="TEZUI/tezui/outbound/assets/vendorjs"/>
+    </content>
+</filter>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/jobs/app">
+    <rewrite template="{$frontend[url]}/tezui/#/app"/>
+</rule>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/jobs/attempt">
+    <rewrite template="{$frontend[url]}/tezui/#/attempt"/>
+</rule>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/jobs/dag">
+    <rewrite template="{$frontend[url]}/tezui/#/dag"/>
+</rule>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/jobs/task">
+    <rewrite template="{$frontend[url]}/tezui/#/task"/>
+</rule>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/jobs/vertex">
+    <rewrite template="{$frontend[url]}/tezui/#/vertex"/>
+</rule>
+
+<rule dir="OUT" name="TEZUI/tezui/outbound/timelineserver">
+    <rewrite template="{$frontend[url]}/tezui/ws/v1/timeline"/>
+</rule>
+
+</rules>

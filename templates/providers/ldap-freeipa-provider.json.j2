@@ -1,0 +1,51 @@
+{
+  "providers" : [ {
+    "role" : "authentication",
+    "name" : "ShiroProvider",
+    "enabled" : true,
+    "params" : {
+      "main.ldapContextFactory" : "org.apache.hadoop.gateway.shirorealm.KnoxLdapContextFactory",
+      "main.ldapRealm" : "org.apache.hadoop.gateway.shirorealm.KnoxLdapRealm",
+      "main.ldapRealm.contextFactory" : "$ldapContextFactory",
+      "main.ldapRealm.contextFactory.systemPassword" : "${ALIAS={{ item.topology_name }}-ldaprealm-password}",
+      "main.ldapRealm.contextFactory.systemUsername" : "{{ ldap_bind_user }}",
+      "main.ldapRealm.contextFactory.url" : "{{ ldap_url }}",
+      "main.ldapRealm.searchBase" : "{{ ldap_search_base }}",
+      "main.ldapRealm.userObjectClass" : "person",
+      "main.ldapRealm.userSearchAttributeName" : "uid",
+      "restrictedCookies" : "rememberme,WWW-Authenticate",
+      "sessionTimeout" : "30",
+      "urls./**" : "authcBasic"
+    }
+  }, 
+
+      {
+      "role": "ha",
+      "name": "HaProvider",
+      "enabled": "true",
+      "params": {
+        "HDFSUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "YARNUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "APPLICATIONHISTORYUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "JOBHISTORYUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "TEZUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "ATLAS": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "ATLAS-API": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "LIVYSERVER": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "WEBHDFS": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "YARN": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "SPARK3HISTORY": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000",
+        "ZEPPELINUI": "enabled=true;maxFailoverAttempts=3;failoverSleep=1000"
+
+      }
+    },
+
+    {% include "identity-assertion.j2" %}
+, {
+    "role" : "authorization",
+    "name" : "XASecurePDPKnox",
+    "enabled" : true,
+    "params" : { }
+  } ],
+  "readOnly" : true
+}

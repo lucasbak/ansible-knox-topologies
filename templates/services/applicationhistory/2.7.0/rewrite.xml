@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<rules>
+<!-- Inbound rules -->
+<!-- Resource manager routing in rules -->
+<!--
+     {$frontend[url] is used through the rewrite and is it equivalent to {$serviceUrl[APPLICATIONHISTORYUI]},  this the endpoint url for the service.
+     e.g. http://host.com:8188
+-->
+
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/ws" pattern="*://*:*/**/applicationhistory/ws/v1/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/ws/v1/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/root" pattern="*://*:*/**/applicationhistory/">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/apps"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/path" pattern="*://*:*/**/applicationhistory/{**}">
+     <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/apps/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/apps" pattern="*://*:*/**/applicationhistory/apps/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/apps"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/proxy" pattern="*://*:*/**/applicationhistory/proxy/{**}?{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/proxy/{**}?{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/static" pattern="*://*:*/**/applicationhistory/static/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/static/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/conf" pattern="*://*:*/**/applicationhistory/conf">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/conf"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/about" pattern="*://*:*/**/applicationhistory/about">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/about"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/app" pattern="*://*:*/**/applicationhistory/app/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/app/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/appattempt" pattern="*://*:*/**/applicationhistory/appattempt/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/appattempt/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/container" pattern="*://*:*/**/applicationhistory/container/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/container/{**}"/>
+</rule>
+<!-- Timline Server manager configuration inbound routing -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/logs" pattern="*://*:*/**/applicationhistory/logs">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/logs"/>
+</rule>
+<!-- Yarn local logs inbound routing -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/logs/files" pattern="*://*:*/**/applicationhistory/logs/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/applicationhistory/logs/{**}"/>
+</rule>
+<!-- Yarn Thread Server stacks inbound routing -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/stacks" pattern="*://*:*/**/applicationhistory/stacks">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/stacks"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/metrics" pattern="*://*:*/**/applicationhistory/metrics">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/metrics"/>
+</rule>
+<!-- Yarn Resource Manager server Metrics JMX inbound routing -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/jmx" pattern="*://*:*/**/applicationhistory/jmx">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/jmx"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/jmx/query" pattern="*://*:*/**/applicationhistory/jmx?{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/jmx?{**}"/>
+</rule>
+<!-- Yarn nodemanager inbound routing -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/node" pattern="*://*:*/**/applicationhistory/node/{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/yarn/node/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/node/query" pattern="*://*:*/**/applicationhistory/node/{**}?{**}">
+    <rewrite template="{$serviceUrl[APPLICATIONHISTORYUI]}/yarn/node/{**}?{**}"/>
+</rule>
+<!-- inbound route to  Node Manager page -->
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/nodemanager/node2" pattern="*://*:*/**/applicationhistory/nodemanager/node?{scheme}?{host}?{port}">
+    <rewrite template="{scheme}://{host}:{port}/node"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/containerlogs1" pattern="*://*:*/**/applicationhistory/nodemanager/node/containerlogs/{**}?{**}?{scheme}?{host}?{port}">
+    <rewrite template="{scheme}://{host}:{port}/node/containerlogs/{**}?{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/nodemanager/containerlogs/container" pattern="*://*:*/**/applicationhistory/nodemanager/node/containerlogs/{**}?{scheme}?{host}?{port}">
+    <rewrite template="{scheme}://{host}:{port}/node/containerlogs/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/nodemanager/node3" pattern="*://*:*/**/applicationhistory/nodemanager/node/{**}?{scheme}?{host}?{port}">
+    <rewrite template="{scheme}://{host}:{port}/node/{**}"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/resourcemanager/home" pattern="*://*:*/**/applicationhistory/resourcemanager?{scheme}?{host}?{port}">
+    <rewrite template="{scheme}://{host}:{port}/cluster"/>
+</rule>
+<rule dir="IN" name="APPLICATIONHISTORYUI/applicationhistory/inbound/logs" pattern="*://*:*/**/applicationhistory/logs?{scheme}?{host}?{port}?{**}">
+    <rewrite template="{scheme}://{host}:{port}/logs/?{**}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/logs/location">
+    <match pattern="{scheme}://{host}:{port}/logs/?{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/logs?{scheme}?host={$hostmap(host)}?{port}?{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/logs/files" pattern="/logs/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/logs/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/static" pattern="/static/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/static/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/cluster" pattern="/cluster/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/cluster/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/conf" pattern="/conf">
+    <rewrite template="{$frontend[url]}/applicationhistory/conf"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/about" pattern="/applicationhistory/about">
+    <rewrite template="{$frontend[url]}/applicationhistory/about"/>
+</rule>
+
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/logs" pattern="/logs">
+    <rewrite template="{$frontend[url]}/applicationhistory/logs"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/stacks" pattern="/stacks">
+    <rewrite template="{$frontend[url]}/applicationhistory/stacks"/>
+</rule>
+    <rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/metrics" pattern="/metrics">
+    <rewrite template="{$frontend[url]}/applicationhistory/metrics"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/jmx" pattern="/jmx?{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/jmx?{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/scheduler1">
+    <match pattern="*://*:*/cluster/scheduler?{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/cluster/scheduler?{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/scheduler2">
+    <match pattern="/cluster/scheduler?{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/cluster/scheduler?{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node" pattern="/node/{**}">
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node/{**}?scheme={$inboundurl[scheme]}?host={$inboundurl[host]}?port={$inboundurl[port]}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node4" pattern="/node/containerlogs/{**}?{start}">
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node/containerlogs/{**}?{start}?scheme={$inboundurl[scheme]}?host={$inboundurl[host]}?port={$inboundurl[port]}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/cluster/app" pattern="*://*:*/cluster/app/{**}">
+    <rewrite template="{$frontend[url]}/yarn/cluster/app/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps/app">
+    <rewrite template="{$frontend[url]}/yarn/cluster/app"/>
+</rule>
+<!-- <rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/applicationhistory/apps" pattern="/applicationhistory/apps">
+    <rewrite template="{$frontend[url]}/applicationhistory"/>
+</rule> -->
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/applicationhistory/apps" pattern="/applicationhistory/apps/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/applicationhistory/apps" pattern="/applicationhistory/apps">
+    <rewrite template="{$frontend[url]}/applicationhistory"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/proxy" pattern="*://*:*/proxy/{**}">
+    <rewrite template="{$frontend[url]}/yarn/proxy/{**}"/>
+</rule>
+<rule flow="OR" dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job/location">
+    <match pattern="{scheme}://{host}:{port}/jobhistory/logs/{**}">
+        <rewrite template="{$frontend[url]}/jobhistory/joblogs/{**}?{scheme}?{host}?{port}"/>
+    </match>
+    <match pattern="{scheme}://{host}:{port}/jobhistory/{**}">
+        <rewrite template="{$frontend[url]}/jobhistory/{**}?{scheme}?{host}?{port}"/>
+    </match>
+    <match pattern="*://*:*/history/{**}?{**}">
+        <rewrite template="{$frontend[url]}/sparkhistory/history/{**}?{**}"/>
+    </match>
+    <match pattern="*://*:*/cluster/app/{**}">
+        <rewrite template="{$frontend[url]}/yarn/cluster/app/{**}"/>
+    </match>
+    <match pattern="*://*:*/cluster/apps/{**}">
+        <rewrite template="{$frontend[url]}/yarn/cluster/apps/{**}"/>
+    </match>
+    <match pattern="*://*:*/cluster/apps">
+        <rewrite template="{$frontend[url]}/yarn/cluster/apps"/>
+    </match>
+    <match pattern="*://*:*/app">
+        <rewrite template="{$frontend[url]}/yarn/cluster/app"/>
+    </match>
+    <match pattern="*://*:*/cluster">
+        <rewrite template="{$frontend[url]}/yarn/cluster"/>
+    </match>
+</rule>
+
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps/app">
+    <rewrite template="{$frontend[url]}/yarn/cluster/app"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps/cluster1">
+    <rewrite template="{$frontend[url]}/yarn/ws/v1/cluster/apps/application"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/ws1">
+    <match pattern="/ws/v1/{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/ws/v1/{**}"/>
+</rule>
+
+
+<!-- Yarn application containerlog outbound routing -->
+<!--
+     This is the reference to the log button on application page
+Rule changes
+href='//${yarn.nodemanager}:{yarn.nodemanager.port}/node/containerlogs/container_xxx/user' into'
+https://knox_host:knox_port/gateway/yarnui/yarn/nodemanager/node/containerlogs/container_XXX/user?host=${yarn.nodemanager.host}&port=${yarn.nodemanager.port}
+-->
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node/containerlogs">
+    <match pattern="{scheme}://{host}:{port}/node/containerlogs/{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node/containerlogs/{**}?{scheme}?host={$hostmap(host)}?{port}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node2">
+    <match pattern="{scheme}://{host}:{port}"/>
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node?{scheme}?{host}?{port}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node3">
+    <match pattern="//{host}:{port}"/>
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node?scheme=http?{host}?{port}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/node/containerlogs2" pattern="*://*:*/node/containerlogs/{**}?{**}">
+    <match pattern="{scheme}://{host}:{port}/node/containerlogs/{**}?{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/nodemanager/node/containerlogs/{**}?{**}?{scheme}?{host}?{port}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/proxy1" pattern="/proxy/{**}">
+    <rewrite template="{$frontend[url]}/yarn/proxy/{**}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/nodelink" pattern="{scheme}://{host}:{port}">
+    <rewrite template="{$frontend[url]}/yarn/cluster"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/cluster1" pattern="*://*:*/cluster/{**}">
+    <rewrite template="{$frontend[url]}/yarn/cluster/{**}"/>
+</rule>
+
+
+<!-- These rules are used for redirection case (302) to  rewrite Location  header. -->
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/logs">
+    <content type="application/x-http-headers">
+        <apply path="Location" rule="APPLICATIONHISTORYUI/yarn/outbound/headers/logs/location"/>
+    </content>
+</filter>
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job">
+    <content type="application/x-http-headers">
+        <apply path="Location" rule="APPLICATIONHISTORYUI/yarn/outbound/headers/jobhistory/job/location"/>
+    </content>
+</filter>
+
+<!-- rewrites XML content from configuration link -->
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/configuration">
+    <content type="*/xml">
+        <buffer path="/configuration/property"/>
+    </content>
+</filter>
+
+<!-- rewrite html content of application page htmp/embedded js  -->
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps">
+    <content type="*/html">
+        <apply path="/applicationhistory/app/[^']*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/app"/>
+        <apply path="(https?://[^/':,]+:[\d]+)?/proxy/[^']*" rule="APPLICATIONHISTORYUI/yarn/outbound/apps/history"/>
+        <apply path="(https?:)?//[^/':,]+:[\d]+/node/containerlogs/container(_[^/':,]+)+/[^/':,]+" rule="APPLICATIONHISTORYUI/yarn/outbound/node/containerlogs"/>
+        <apply path="(https?://[^/':,]+:[\d]+)?/cluster/app" rule="APPLICATIONHISTORYUI/yarn/outbound/apps/app"/>
+        <apply path="/cluster/container" rule="APPLICATIONHISTORYUI/yarn/outbound/cluster/container"/>
+        <apply path="(https?://[^/':,]+:[\d]+)?/applicationhistory/appattempt" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/appattempts"/>
+    </content>
+    <content type="*/json">
+    </content>
+</filter>
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps1">
+    <content type="*/html">
+        <apply path="/proxy/[^']*" rule="APPLICATIONHISTORYUI/yarn/outbound/apps/history1"/>
+        <apply path="(https?:)?//[^/':,]+:[\d]+/node/containerlogs/container(_[^/':,]+)+/[^/':,]+" rule="APPLICATIONHISTORYUI/yarn/outbound/node/containerlogs"/>
+    </content>
+    <content type="*/json">
+    </content>
+</filter>
+
+
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/filter/app">
+    <content type="*/html">
+        <apply path="https?://[^/':,]+:[\d]+/applicationhistory/app/application.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/app"/>
+        <apply path="/applicationhistory/app/application.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/app"/>
+    </content>
+</filter>
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/filter/container">
+    <content type="*/html">
+        <apply path="https?://[^/':,]+:[\d]+/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+        <apply path="/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+    </content>
+    <content type="*/javascript">
+        <apply path="https?://[^/':,]+:[\d]+/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+        <apply path="/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+    </content>
+    <content type="*/json">
+        <apply path="https?://[^/':,]+:[\d]+/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+        <apply path="/applicationhistory/container/container.*" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/container"/>
+    </content>
+    <content type="application/x-http-headers">
+        <apply path="Location" rule="APPLICATIONHISTORYUI/yarn/outbound/headers/jobhistory/job/location"/>
+    </content>
+</filter>
+
+<filter name="APPLICATIONHISTORYUI/applicationhistory/outbound/filter/nodes">
+    <content type="*/html">
+        <apply path="(?!http:)//[^/':,]+:[\d]+" rule="APPLICATIONHISTORYUI/yarn/outbound/node3"/>
+    </content>
+</filter>
+
+
+<!-- embedded javascript content rewrite -->
+<!-- <filter name="APPLICATIONHISTORYUI/applicationhistory/filter/appattempts">
+    <content type="*/html">
+        <apply path="(https?://[^/':,]+:[\d]+)?/applicationhistory/appattempt" rule="APPLICATIONHISTORYUI/applicationhistory/outbound/appattempts"/>
+
+    </content>
+</filter> -->
+
+<!-- rules for embedded js rewrite   -->
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/appattempts">
+    <rewrite template="{$frontend[url]}/toto/task"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/appattempts/outbound">
+    <match pattern="*://*:*/**?**"/>
+    <rewrite template="{$frontend[url]}/toto/task"/>
+</rule>
+
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/cluster/app/application">
+    <rewrite template="{$frontend[url]}/yarn/cluster/app/application"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/app" pattern="/applicationhistory/app/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/app/{**}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/container" pattern="/applicationhistory/container/{**}">
+    <rewrite template="{$frontend[url]}/applicationhistory/container/{**}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps/history">
+    <match pattern="*://*:*/proxy/{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/proxy/{**}"/>
+</rule>
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/apps/history1">
+    <match pattern="/proxy/{**}?{**}"/>
+    <rewrite template="{$frontend[url]}/yarn/proxy/{**}/?{**}"/>
+</rule>
+
+<rule dir="OUT" name="APPLICATIONHISTORYUI/applicationhistory/outbound/cluster/container">
+    <rewrite template="{$frontend[url]}/yarn/cluster/container"/>
+</rule>
+
+
+</rules>

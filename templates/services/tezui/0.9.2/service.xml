@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<service role="TEZUI" name="tezui" version="0.9.2">
+    <metadata>
+        <type>UI</type>
+        <context>/tezui/</context>
+        <shortDesc>Tez UI</shortDesc>
+        <description>Tez UI Web interface</description>
+    </metadata>
+    <routes>
+        <route path="/tezui/ws/**">
+          <rewrite apply="TEZUI/tezui/inbound/ws" to="request.url"/>
+          <dispatch contributor-name="http-client" />
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui">
+            <rewrite apply="TEZUI/tezui/inbound/main" to="request.url"/>
+            <rewrite apply="TEZUI/tezui/outbound/headers" to="response.headers"/>
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui/">
+          <rewrite apply="TEZUI/tezui/inbound/ws" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/outbound/headers" to="response.headers"/>
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui/**">
+          <rewrite apply="TEZUI/tezui/inbound/ws" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui/config/configs.env">
+          <rewrite apply="TEZUI/tezui/inbound/config" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui/assets/**">
+          <rewrite apply="TEZUI/tezui/inbound/assets" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/outbound/yarn/cluster" to="response.body"/>
+        </route>
+        <route path="/tezui/assets/images/**">
+          <rewrite apply="TEZUI/tezui/inbound/ws" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/inbound/assets/images" to="request.url"/>
+        </route>
+        <route path="assets/images/logo.png">
+          <rewrite apply="TEZUI/tezui/inbound/ws" to="request.url"/>
+          <rewrite apply="TEZUI/tezui/inbound/assets/images/logo" to="request.url"/>
+        </route>
+     </routes>
+</service>

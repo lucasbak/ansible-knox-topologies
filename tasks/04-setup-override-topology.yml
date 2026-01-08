@@ -1,0 +1,13 @@
+  
+- name: "ROLE[knox] - ACTION[override-topology] - Get Path  {{ item.topology_name }}"
+  shell: "ls  /usr/odp/current/knox-server/data/deployments/ | grep {{item.topology_name}} | tail -n1"
+  register: topology_override_dir
+  when: item.provider_type == 'ldap'
+
+- name: "ROLE[knox] - ACTION[override-topology] - Write  {{ item.topology_name }}"
+  template:
+    src: "override/ldap/gateway.xml.j2"
+    dest: "/usr/odp/current/knox-server/data/deployments/{{topology_override_dir.stdout}}/%2F/WEB-INF/gateway.xml"
+    owner: knox
+    group: knox
+  when: item.provider_type == 'ldap'

@@ -1,0 +1,6 @@
+- shell: >
+    ls -t /usr/odp/current/knox-server/data/deployments/ | grep homepage | head -n1
+  register: homepage_deployment
+
+- set_fact:
+    service_ui_pngs: "/usr/odp/current/knox-server/data/deployments/{{ homepage_deployment.stdout }}/%2Fhome/assets/service-logos"

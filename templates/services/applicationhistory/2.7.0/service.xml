@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+   Licensed to the Apache Software Foundation (ASF) under one or more
+   contributor license agreements.  See the NOTICE file distributed with
+   this work for additional information regarding copyright ownership.
+   The ASF licenses this file to You under the Apache License, Version 2.0
+   (the "License"); you may not use this file except in compliance with
+   the License.  You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+-->
+<service role="APPLICATIONHISTORYUI" name="applicationhistory" version="2.7.0">
+    <metadata>
+        <type>UI</type>
+        <context>/applicationhistory/</context>
+        <shortDesc>YARN Timeline Service Web UI</shortDesc>
+        <description>YARN Timeline Service Web interface (v1)</description>
+    </metadata>
+    <routes>
+        <route path="/applicationhistory/ws/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/inbound/ws" to="request.url"/>
+            <dispatch contributor-name="http-client" />
+        </route>
+        <route path="/applicationhistory/proxy/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/apps1" to="response.body"/>
+        </route>
+<!-- 
+        <route path="/applicationhistory/cluster/nodes">
+            <rewrite apply="APPLICATIONHISTORY/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+            <rewrite apply="APPLICATIONHISTORY/applicationhistory/outbound/filter/nodes" to="response.body"/>
+        </route> -->
+
+        <!-- <route path="/applicationhistory/apps/**?**">
+            <rewrite apply="APPLICATIONHISTORY/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+            <rewrite apply="APPLICATIONHISTORY/applicationhistory/outbound/filter/apps" to="response.body"/>
+        </route> -->
+
+        <!-- <route path="/applicationhistory/app/**?**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/applicationhistory/app" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route> -->
+        <!-- <route path="/applicationhistory/appattempt/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/filter/appattempt" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/appattempt" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>-->
+        <route path="/applicationhistory/app/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/app" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+        <route path="/applicationhistory/container/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/filter/container" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+
+        <route path="/applicationhistory/apps/**?**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/applicationhistory/apps" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+        <route path="/applicationhistory/">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/apps" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+        <route path="/applicationhistory/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/apps" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+        <route path="/applicationhistory/**?**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/apps" to="response.body"/>
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/jobhistory/job" to="response.headers"/>
+        </route>
+
+        <route path="/applicationhistory/logs?**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/headers/logs" to="response.headers"/>
+        </route>
+        <route path="/applicationhistory/conf">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/configuration" to="response.body"/>
+        </route>
+        <route path="/applicationhistory/about">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/outbound/about" to="response.body"/>
+        </route>
+        <route path="/applicationhistory/appattempt/**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/filter/appattempts" to="response.body"/>
+        </route>
+        <route path="/applicationhistory/appattempt/appattempts**">
+            <rewrite apply="APPLICATIONHISTORYUI/applicationhistory/appattempts/outbound" to="response.body"/>
+        </route>
+    </routes>
+    <!-- <dispatch classname="org.apache.knox.gateway.dispatch.DefaultDispatch" ha-classname="org.apache.knox.gateway.rm.dispatch.RMUIHaDispatch"/> -->
+
+</service>

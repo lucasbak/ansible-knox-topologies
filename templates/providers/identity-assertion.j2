@@ -1,0 +1,15 @@
+   {
+    "role" : "identity-assertion",
+    "name" : "HadoopGroupProvider",
+    "enabled" : true,
+    "params" : {
+      "hadoop.security.group.mapping" : {% if shellgroupmapping is defined and  shellgroupmapping %}"org.apache.hadoop.security.ShellBasedUnixGroupsMapping"{% else %}"org.apache.hadoop.security.LdapGroupsMapping",
+      "hadoop.security.group.mapping.ldap.base" : "{{ ldap_search_group_base }}",
+      "hadoop.security.group.mapping.ldap.bind.password" : "${ALIAS={{ item.topology_name }}-ldaprealm-password}",
+      "hadoop.security.group.mapping.ldap.bind.user" : "{{ ldap_bind_user }}",
+      "hadoop.security.group.mapping.ldap.search.filter.group" : "(objectclass=groupofnames)",
+      "hadoop.security.group.mapping.ldap.search.group.hierarchy.levels" : "2",
+      "hadoop.security.group.mapping.ldap.url" : "{{ ldap_url }}",
+      "hadoop.security.group.mapping.ldap.search.attr.member" : "member"{% endif %}
+    }
+  }

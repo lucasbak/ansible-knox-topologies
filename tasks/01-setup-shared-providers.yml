@@ -1,0 +1,16 @@
+
+- name: "ROLE[knox] - ACTION[setup-shared-providers] - Génération des templates provider"
+  shell: "{{ knox_server_dir_bin }}/knoxcli.sh create-alias  '{{item.topology_name}}-ldaprealm-password' --cluster '{{ item.topology_name }}' --value '{{ ldap_bind_password }}'"
+  with_items: "{{ topologies }}"
+  when: item.provider_type == 'ldap-freeipa'
+
+- name: "ROLE[knox] - ACTION[setup-shared-providers] - Génération des templates provider"
+  template:
+    src: "providers/{{ item.provider_type }}-provider.json.j2"
+    dest: "/etc/knox/conf/shared-providers/{{ item.topology_name }}.json"
+    owner: knox
+    group: knox
+  with_items: "{{ topologies }}"
+
+- name: "ROLE[knox] - ACTION[setup-shared-providers] - Génération des templates provider"
+  shell: chown -R knox:knox /usr/odp/current/knox-server/data/security

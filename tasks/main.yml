@@ -1,0 +1,11 @@
+- include_tasks: 00-set_fact.yml
+ 
+- include_tasks: 01-setup-shared-providers.yml
+
+- include_tasks: 02-setup-services.yml
+
+- include_tasks: 03-setup-put-descriptors.yml
+  loop: "{{ topologies }}"
+    
+# - include_tasks: 04-setup-override-topology.yml
+#   loop: "{{ topologies }}"
